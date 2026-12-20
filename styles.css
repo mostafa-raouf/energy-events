@@ -86,21 +86,22 @@ dl,dd{margin:0}
   padding-block:44px 34px;
   border-bottom:1px solid var(--hair);
   background-image:
-    linear-gradient(180deg, rgba(12,10,38,.82) 0%, rgba(12,10,38,.90) 45%, rgba(16,14,46,.97) 100%),
+    linear-gradient(180deg, rgba(12,10,38,.74) 0%, rgba(12,10,38,.86) 45%, rgba(16,14,46,.96) 100%),
     url(hero.jpg);
   background-size:cover;
   background-position:center 30%;
 }
 .kicker{
-  display:inline-flex;align-items:center;gap:8px;
+  display:block;
   font-size:12px;font-weight:700;letter-spacing:.08em;
   text-transform:uppercase;
   color:rgba(255,255,255,.72);
   margin:0 0 14px;
+  max-width:40ch;
 }
 .kicker .dot{
-  width:9px;height:9px;border-radius:50%;
-  background:var(--spectrum);
+  display:inline-block;width:9px;height:9px;border-radius:50%;
+  background:var(--spectrum);margin-inline-end:8px;vertical-align:baseline;
 }
 .hero h1{
   font-size:clamp(28px,7.2vw,52px);
@@ -211,11 +212,11 @@ section.band{padding-block:38px}
 .service p{margin:0;font-size:14px;color:rgba(255,255,255,.72)}
 
 /* about */
-.quote{
-  position:relative;
-  padding-inline-start:18px;margin:0 0 20px;
+.quote{margin:0 0 20px}
+.quote p{
+  position:relative;padding-inline-start:18px;margin:0 0 10px;
 }
-.quote::before{
+.quote p::before{
   content:"";position:absolute;inset-inline-start:0;top:4px;bottom:4px;width:3px;border-radius:3px;
   background:linear-gradient(180deg,#602080,#e00010 30%,#e84818 50%,#d8d800 68%,#38a830 84%,#0098e0);
 }
@@ -308,6 +309,9 @@ section.band{padding-block:38px}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .services{grid-template-columns:repeat(2,minmax(0,1fr))}
   .about-grid{grid-template-columns:1.15fr .85fr}
+  .contact-card{grid-template-columns:1fr 1fr}
+  .contact-row:nth-child(odd){border-inline-end:1px solid #eeecf6}
+  .contact-row:nth-child(3),.contact-row:nth-child(4){border-bottom:0}
   .next-card{display:grid;grid-template-columns:1.35fr .65fr;gap:26px;align-items:start;padding:26px}
   .next-card .facts{border-top:0;padding-top:0;margin-top:0;border-inline-start:1px solid #e8e6f2;padding-inline-start:22px}
   .footer-inner{grid-template-columns:1fr auto;align-items:center}
